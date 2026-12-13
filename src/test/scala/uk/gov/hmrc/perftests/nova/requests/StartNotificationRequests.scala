@@ -22,8 +22,9 @@ import io.gatling.http.request.builder.HttpRequestBuilder
 
 object StartNotificationRequests extends BaseRequest {
 
-  private val landingPage           = s"$route/notification-of-vehicle-arrivals"
-  private val beforeYouContinuePage = s"$route/before-you-continue"
+  private val landingPage                      = s"$route/notification-of-vehicle-arrivals"
+  private val beforeYouContinuePage            = s"$route/before-you-continue"
+  private val draftIdExtractionPattern: String = s"^$notificationRoot/([0-9]{1,19})/$vehicleFromEUPage$$"
 
   val navigateToNovaEntryPoint: HttpRequestBuilder =
     http("Navigate to NoVA service")
@@ -48,7 +49,8 @@ object StartNotificationRequests extends BaseRequest {
     http("Continue from Before you continue Page")
       .post(s"$baseUrl$beforeYouContinuePage")
       .formParam("csrfToken", csrfTokenExpr)
+      .disableFollowRedirect
       .check(status.is(303))
-      .check(header("Location").is(s"$route/vehicle-from-eu-to-northern-ireland"))
+      .check(headerRegex("Location", draftIdExtractionPattern).saveAs("draftId"))
 
 }

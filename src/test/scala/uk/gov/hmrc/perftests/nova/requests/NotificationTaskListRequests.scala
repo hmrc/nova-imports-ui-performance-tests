@@ -22,12 +22,10 @@ import io.gatling.http.request.builder.HttpRequestBuilder
 
 object NotificationTaskListRequests extends BaseRequest {
 
-  private val createVehicleNotification = s"$route/create-vehicle-notification"
-
   // Notification Task List
   val navigateToCreateVehicleNotification: HttpRequestBuilder =
     http("Navigate to Create Vehicle Notification")
-      .get(s"$baseUrl$createVehicleNotification")
+      .get(s"$baseUrl$taskListPath")
       .check(status.is(200))
       .check(regex("Create a vehicle notification").exists)
 }

@@ -22,14 +22,14 @@ import io.gatling.http.request.builder.HttpRequestBuilder
 
 object InitialQuestionsRequests extends BaseRequest {
 
-  private val vehicleFromEU                         = s"$route/vehicle-from-eu-to-northern-ireland"
-  private val vehicleOutsideEU                      = s"$route/vehicle-outside-eu-to-northern-ireland"
-  private val areYouABusinessOrPrivateIndividual    = s"$route/business-or-private-individual"
-  private val notifyingAsPurchaserOrOnBehalf        = s"$route/purchaser-or-on-behalf"
-  private val purchaserABusinessOrPrivateIndividual = s"$route/purchaser-business-or-private-individual"
-  private val orgVehicleForBusinessUse              = s"$route/vehicle-business-use"
-  private val agentClientVehicleForBusinessUse      = s"$route/client-vehicle-business-use"
-  private val checkYourAnswersInitialQuestions      = s"$route/check-answers/initial-questions"
+  private val vehicleFromEU                         = draftPath(vehicleFromEUPage)
+  private val vehicleOutsideEU                      = draftPath("vehicle-outside-eu-to-northern-ireland")
+  private val areYouABusinessOrPrivateIndividual    = draftPath("business-or-private-individual")
+  private val notifyingAsPurchaserOrOnBehalf        = draftPath("purchaser-or-on-behalf")
+  private val purchaserABusinessOrPrivateIndividual = draftPath("purchaser-business-or-private-individual")
+  private val orgVehicleForBusinessUse              = draftPath("vehicle-business-use")
+  private val agentClientVehicleForBusinessUse      = draftPath("client-vehicle-business-use")
+  private val checkYourAnswersInitialQuestions      = draftPath("check-answers/initial-questions")
 
   // Initial Questions 1.0
   val navigateToVehicleFromEU: HttpRequestBuilder =
@@ -192,5 +192,5 @@ object InitialQuestionsRequests extends BaseRequest {
       .post(s"$baseUrl$checkYourAnswersInitialQuestions")
       .formParam("csrfToken", csrfTokenExpr)
       .check(status.is(303))
-      .check(header("Location").is(s"$route/create-vehicle-notification"))
+      .check(header("Location").is(taskListPath))
 }
