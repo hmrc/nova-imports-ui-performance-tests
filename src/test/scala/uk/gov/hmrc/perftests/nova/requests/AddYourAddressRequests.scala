@@ -22,10 +22,10 @@ import io.gatling.http.request.builder.HttpRequestBuilder
 
 object AddYourAddressRequests extends BaseRequest {
 
-  private val isYourAddressInTheUK            = draftPath("is-your-address-in-uk")
-  private val addressChanged                  = draftPath("address-changed")
-  private val checkYourAnswersAddYourAddress  = draftPath("check-answers/your-address")
-  private val addressLookupCallback           = draftPath("add-address/address-lookup-callback")
+  private val isYourAddressInTheUK                 = draftPath("is-your-address-in-uk")
+  private val addressChanged                       = draftPath("address-changed")
+  private val checkYourAnswersAddYourAddress       = draftPath("check-answers/your-address")
+  private val addressLookupCallback                = draftPath("add-address/address-lookup-callback")
   private val addressLookupRedirectPattern: String = """^(?https?://[^/?#\s]+)?/lookup-address/([^/?#\s]+)/begin$"""
 
   val navigateToIsYourAddressInTheUK: HttpRequestBuilder =

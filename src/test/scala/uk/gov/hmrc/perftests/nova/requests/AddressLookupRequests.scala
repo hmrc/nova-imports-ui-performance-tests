@@ -55,9 +55,11 @@ object AddressLookupRequests extends BaseRequest {
       .formParam("filter", "#{filter}")
       .formParam("continue", "")
       .check(status.is(303))
-      .check(header("Location")
-        .transform(_.takeWhile(_ != '?'))
-        .is(addressSelection))
+      .check(
+        header("Location")
+          .transform(_.takeWhile(_ != '?'))
+          .is(addressSelection)
+      )
       .check(header("Location").saveAs("addressSelectionPath"))
 
   val navigateToAddressSelection: HttpRequestBuilder =
