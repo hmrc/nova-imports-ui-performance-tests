@@ -23,10 +23,16 @@ import uk.gov.hmrc.performance.conf.ServicesConfiguration
 
 trait BaseRequest extends ServicesConfiguration {
 
-  val authUrl: String          = baseUrlFor("auth-login-stub")
-  val authLoginStubUrl: String = s"$authUrl/auth-login-stub/gg-sign-in"
-  val baseUrl: String          = baseUrlFor("nova-imports-notification-frontend")
-  val route: String            = "/nova-imports"
+  val authUrl: String                         = baseUrlFor("auth-login-stub")
+  val authLoginStubUrl: String                = s"$authUrl/auth-login-stub/gg-sign-in"
+  val baseUrl: String                         = baseUrlFor("nova-imports-notification-frontend")
+  val route: String                           = "/nova-imports"
+  val notificationRoot: String                = s"$route/notification"
+  val vehicleFromEUPage: String               = "vehicle-from-eu-to-northern-ireland"
+  def draftPath(page: String): String         = s"$notificationRoot/#{draftId}/$page"
+  val taskListPath: String                    = draftPath("create-vehicle-notification")
+  val addressLookupBaseUrl: String            = baseUrlFor("address-lookup-frontend")
+  def addressLookupPath(page: String): String = s"/lookup-address/#{addressLookupJourneyId}/$page"
 
   val CsrfPattern = """<input type="hidden" name="csrfToken" value="([^"]+)""""
 

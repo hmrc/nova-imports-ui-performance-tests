@@ -22,12 +22,12 @@ import io.gatling.http.request.builder.HttpRequestBuilder
 
 object AddYourDetailsRequests extends BaseRequest {
 
-  private val aboutYourDetails               = s"$route/about-your-details"
-  private val addYourName                    = s"$route/name"
-  private val addYourBusinessName            = s"$route/business-name"
-  private val addYourContactNumbers          = s"$route/contact-numbers"
-  private val addYourEmailAddress            = s"$route/email-address"
-  private val checkYourAnswersAddYourDetails = s"$route/check-answers/your-details"
+  private val aboutYourDetails               = draftPath("about-your-details")
+  private val addYourName                    = draftPath("name")
+  private val addYourBusinessName            = draftPath("business-name")
+  private val addYourContactNumbers          = draftPath("contact-numbers")
+  private val addYourEmailAddress            = draftPath("email-address")
+  private val checkYourAnswersAddYourDetails = draftPath("check-answers/your-details")
 
   // Organisation - About your details
   val navigateToAboutYourDetails: HttpRequestBuilder =
@@ -117,6 +117,6 @@ object AddYourDetailsRequests extends BaseRequest {
       .post(s"$baseUrl$checkYourAnswersAddYourDetails")
       .formParam("csrfToken", csrfTokenExpr)
       .check(status.is(303))
-      .check(header("Location").is(s"$route/create-vehicle-notification"))
+      .check(header("Location").is(taskListPath))
 
 }
