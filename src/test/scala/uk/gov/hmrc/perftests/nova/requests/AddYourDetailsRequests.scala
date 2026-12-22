@@ -118,5 +118,4 @@ object AddYourDetailsRequests extends BaseRequest {
       .formParam("csrfToken", csrfTokenExpr)
       .check(status.is(303))
       .check(header("Location").is(taskListPath))
-
 }
