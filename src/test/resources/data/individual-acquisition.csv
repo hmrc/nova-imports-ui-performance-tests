@@ -1,0 +1,5 @@
+authAuthorityId,authIdentifierValue,notifierBusinessName,notifierTitle,notifierFirstName,notifierLastName,notifierPhoneNumber,notifierMobileNumber,notifierEmailAddress,postcode,addressFilter,nonUKCountryCode,nonUKCountryName,nonUKAddressLine1,nonUKAddressLine2,purchaserBusinessName,purchaserTitle,purchaserFirstName,purchaserLastName
+100000003,,Test Business Ltd,Ms,Lee,Song,01234567890,0987654321,individual3@example.com,FX1 7RR,15,BR,Brazil,1 Main street,Pembroke,Test Business Ltd,Mr,John,Smith
+100000004,,Test Business Ltd,Mrs,Jane,Doe,01234567890,0987654321,individual4@example.com,FX1 7RR,15,BR,Brazil,1 Main street,Pembroke,Test Business Ltd,Ms,Lee,Song
+100000005,,Test Business Ltd,Mr,John,Doe,01234567890,0987654321,individual5@example.com,FX1 7RR,15,BR,Brazil,1 Main street,Pembroke,Test Business Ltd,Mr,John,Smith
+100000006,,Test Business Ltd,Dr,James,Port,01234567890,0987654321,individual6@example.com,FX1 7RR,15,BR,Brazil,1 Main street,Pembroke,Test Business Ltd,Mr,John,Smith

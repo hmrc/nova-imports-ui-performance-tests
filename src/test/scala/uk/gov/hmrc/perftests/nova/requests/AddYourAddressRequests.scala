@@ -26,7 +26,7 @@ object AddYourAddressRequests extends BaseRequest {
   private val addressChanged                       = draftPath("address-changed")
   private val checkYourAnswersAddYourAddress       = draftPath("check-answers/your-address")
   private val addressLookupCallback                = draftPath("add-address/address-lookup-callback")
-  private val addressLookupRedirectPattern: String = """^(?https?://[^/?#\s]+)?/lookup-address/([^/?#\s]+)/begin$"""
+  private val addressLookupRedirectPattern: String = """^(?:https?://[^/?#\s]+)?/lookup-address/([^/?#\s]+)/begin$"""
 
   val navigateToIsYourAddressInTheUK: HttpRequestBuilder =
     http("Navigate to Is your address in the UK Page")
@@ -43,4 +43,15 @@ object AddYourAddressRequests extends BaseRequest {
       .disableFollowRedirect
       .check(status.is(303))
       .check(headerRegex("Location", addressLookupRedirectPattern).saveAs("addressLookupJourneyId"))
+
+  def submitYourAddress(isUK: Boolean): HttpRequestBuilder =
+    AddressLookupRequests.submitReviewAndConfirmYourAddress(callbackPath = addressLookupCallback, isUK = isUK)
+
+  val navigateToAddressLookupCallback: HttpRequestBuilder =
+    http("Navigate to Add your address Lookup Callback")
+      .get(s"$baseUrl$addressLookupCallback")
+      .queryParam("id", "#{addressLookupJourneyId}")
+      .disableFollowRedirect
+      .check(status.is(303))
+      .check(header("Location").is(taskListPath))
 }
